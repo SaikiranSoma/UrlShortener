@@ -12,7 +12,6 @@ import software.amazon.awssdk.enhanced.dynamodb.DynamoDbTable;
 import software.amazon.awssdk.enhanced.dynamodb.TableSchema;
 import software.amazon.awssdk.regions.Region;
 import software.amazon.awssdk.services.dynamodb.DynamoDbClient;
-import software.amazon.awssdk.auth.credentials.ProfileCredentialsProvider;
 
 
 @Configuration
@@ -28,9 +27,6 @@ public class DynamoDbConfig {
 
         return DynamoDbClient.builder()
                 .region(Region.of(region))
-                .credentialsProvider(
-                        ProfileCredentialsProvider.create("urlshortener")
-                )
                 .build();
     }
 

@@ -15,6 +15,11 @@ import java.net.URI;
 
 @RestController
 @RequiredArgsConstructor
+@CrossOrigin(origins = {
+        "http://localhost:3000",
+        "http://localhost:5173",
+        "https://url-shortener-frontend-blue-nine.vercel.app"
+})
 public class UrlController {
     private final UrlService urlService;
 
@@ -44,5 +49,10 @@ public class UrlController {
     public ResponseEntity<UrlStatsReponse> getUrlStats(@PathVariable("shortCode") String shortCode){
             UrlStatsReponse response=urlService.getUrlStats(shortCode);
             return ResponseEntity.ok(response);
+    }
+
+    @GetMapping("/api/health")
+    public ResponseEntity<String> healthCheck() {
+        return ResponseEntity.ok("URL Shortener is running");
     }
 }
